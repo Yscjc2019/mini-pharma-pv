@@ -66,7 +66,14 @@ with st.sidebar:
         reset_pv_data()
         st.success("✅ 双渠道病例、MedDRA编码与监管报告已全部恢复标准状态！")
 
-tab1, tab2, tab3 = st.tabs(["1️⃣ 多渠道原始病例", "2️⃣ 分诊质控与 MedDRA 编码 (Agent A)", "3️⃣ 跨渠道去重与药监局上报 (Agent B)"])
+    st.divider()
+    with st.expander("🔌 大模型 API 升级插槽 (可选)", expanded=False):
+        st.caption("留空默认使用「零 Key 本地混合检索引擎」；填入兼容 OpenAI 格式的 Key 即可无缝切换大模型自由对话。")
+        st.text_input("API Key", type="password", key="llm_key")
+        st.text_input("Base URL", value="https://openai.com", key="llm_url")
+        st.text_input("Model", value="gpt-4o-mini", key="llm_model")
+
+tab1, tab2, tab3, tab4 = st.tabs(["1️⃣ 多渠道原始病例", "2️⃣ 分诊质控与 MedDRA 编码 (Agent A)", "3️⃣ 跨渠道去重与药监局上报 (Agent B)", "4️⃣ 安全官 AI 问答 (交互式 RAG)"])
 
 with tab1:
     c1, c2 = st.columns(2)
@@ -116,3 +123,37 @@ with tab3:
             badge = "🚨 SUSAR（严重且非预期！加速上报）" if item["is_susar"] else f"✅ {item['expectedness']}"
             with st.expander(f"{item['case_id']} | {item['drug_name']} | {item['meddra_pt']} -> {badge}", expanded=item["is_susar"]):
                 st.write(f"**RAG 检索溯源依据：** {item['rag_evidence']}")
+
+
+
+with tab4:
+    st.subheader("💬 药物安全官（DSO）合规与病例交互式 RAG 助手")
+    st.caption("融合检索：《药品说明书库》 + 《GVP/ICH 监管法规库》 + 《实时病例审计库》")
+
+    sys.path.insert(0, str(Path(".skills/04_label_rag_checker").resolve()))
+    from rag_chat_engine import generate_answer
+
+    if "pv_chat" not in st.session_state:
+        st.session_state.pv_chat = [{"role": "assistant", "content": "您好，药物安全官！您可以随时向我提问**病例风险评估（如 CC003）**、**药品说明书禁忌**或 **NMPA/FDA 上报时限要求**。", "sources": []}]
+
+    q_cols = st.columns(3)
+    preset_q = None
+    if q_cols[0].button("❓ CC003 的上报时限是多少天？", use_container_width=True): preset_q = "CC003 触发了 SUSAR，NMPA 快速上报时限是多少天？"
+    if q_cols[1].button("❓ 创新抗凝药Y有哪些联用禁忌？", use_container_width=True): preset_q = "创新抗凝药Y的说明书里有什么警示和联用禁忌？"
+    if q_cols[2].button("❓ 残缺病例 CC002 怎么追问？", use_container_width=True): preset_q = "四要素缺失的无效病例应该在几小时内启动随访追问？"
+
+    for msg in st.session_state.pv_chat:
+        with st.chat_message(msg["role"]):
+            st.markdown(msg["content"])
+            if msg.get("sources"):
+                with st.expander("📚 查看检索命中的原始依据（Sources）", expanded=False):
+                    for s in msg["sources"]:
+                        st.markdown(f"**[{s['source']}]**\n{s['content']}")
+
+    user_q = st.chat_input("输入您想查询的医学说明书、GVP法规或病例编号（如：CC003 需要重点随访什么？）...")
+    final_q = preset_q or user_q
+    if final_q:
+        st.session_state.pv_chat.append({"role": "user", "content": final_q})
+        ans, srcs = generate_answer(final_q, st.session_state.get("llm_key", ""), st.session_state.get("llm_url", "https://openai.com"), st.session_state.get("llm_model", "gpt-4o-mini"))
+        st.session_state.pv_chat.append({"role": "assistant", "content": ans, "sources": srcs})
+        st.rerun()
