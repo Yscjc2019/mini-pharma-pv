@@ -1,0 +1,22 @@
+[
+  {
+    "case_id": "CS001",
+    "patient_key": "F_45_20261201",
+    "reporter_type": "医生",
+    "drug_name": "安博维(厄贝沙坦)",
+    "raw_symptom": "心慌、皮疹",
+    "seriousness": "Non-SAE",
+    "is_valid": true,
+    "followup_query": ""
+  },
+  {
+    "case_id": "CS002",
+    "patient_key": "M_52_20261204",
+    "reporter_type": "医生",
+    "drug_name": "创新抗凝药Y",
+    "raw_symptom": "转氨酶升高",
+    "seriousness": "Non-SAE",
+    "is_valid": true,
+    "followup_query": ""
+  }
+]

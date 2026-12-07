@@ -1,0 +1,3 @@
+﻿case_id,patient_key,drug_name,raw_symptom,meddra_pt,seriousness,is_valid,followup_query
+CS001,F_45_20261201,安博维(厄贝沙坦),心慌、皮疹,10033557 | 心悸 (Palpitations); 10037844 | 皮疹 (Rash),Non-SAE,True,
+CS002,M_52_20261204,创新抗凝药Y,转氨酶升高,10044278 | 转氨酶升高 (Transaminases increased),Non-SAE,True,

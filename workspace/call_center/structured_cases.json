@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "CC001",
+    "patient_key": "F_45_20261201",
+    "reporter_type": "患者本人",
+    "drug_name": "安博维(厄贝沙坦)",
+    "raw_symptom": "心慌、红疹",
+    "seriousness": "Non-SAE",
+    "is_valid": true,
+    "followup_query": ""
+  },
+  {
+    "case_id": "CC002",
+    "patient_key": "UNKNOWN",
+    "reporter_type": "匿名网友",
+    "drug_name": "降压药X",
+    "raw_symptom": "头晕",
+    "seriousness": "Non-SAE",
+    "is_valid": false,
+    "followup_query": "请补充患者性别、年龄/出生年月及有效联系方式，以便核实不良事件。"
+  },
+  {
+    "case_id": "CC003",
+    "patient_key": "M_68_20261203",
+    "reporter_type": "患者家属",
+    "drug_name": "创新抗凝药Y",
+    "raw_symptom": "呼吸困难、嘴唇发紫",
+    "seriousness": "SAE",
+    "is_valid": true,
+    "followup_query": ""
+  }
+]

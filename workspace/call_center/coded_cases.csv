@@ -1,0 +1,4 @@
+﻿case_id,patient_key,drug_name,raw_symptom,meddra_pt,seriousness,is_valid,followup_query
+CC001,F_45_20261201,安博维(厄贝沙坦),心慌、红疹,10033557 | 心悸 (Palpitations); 10037844 | 皮疹 (Rash),Non-SAE,True,
+CC002,UNKNOWN,降压药X,头晕,N/A (无效病例拦截),Non-SAE,False,请补充患者性别、年龄/出生年月及有效联系方式，以便核实不良事件。
+CC003,M_68_20261203,创新抗凝药Y,呼吸困难、嘴唇发紫,10013968 | 呼吸困难 (Dyspnoea); 10011703 | 发绀 (Cyanosis),SAE,True,
