@@ -102,3 +102,17 @@ with tab3:
         k3.metric("紧急上报预警 (SAE)", "1 例 (CC003)", "7日上报红线仅剩 3 天！", delta_color="inverse")
         st.markdown(rep_p.read_text(encoding="utf-8-sig"))
 
+
+    st.divider()
+    st.subheader("📚 药品说明书 RAG 预期性比对（SUSAR 高危信号识别）")
+    if st.button("🔍 运行说明书 RAG 检索与预期性审计", type="primary"):
+        r_rag = run_py([".skills/04_label_rag_checker/check_expectedness.py"])
+        if r_rag.returncode == 0: st.success(r_rag.stdout)
+        else: st.error(r_rag.stderr)
+
+    rag_p = Path("workspace/regulatory_reports/rag_expectedness_audit.json")
+    if rag_p.exists():
+        for item in json.loads(rag_p.read_text(encoding="utf-8")):
+            badge = "🚨 SUSAR（严重且非预期！加速上报）" if item["is_susar"] else f"✅ {item['expectedness']}"
+            with st.expander(f"{item['case_id']} | {item['drug_name']} | {item['meddra_pt']} -> {badge}", expanded=item["is_susar"]):
+                st.write(f"**RAG 检索溯源依据：** {item['rag_evidence']}")
